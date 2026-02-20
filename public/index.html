@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="stylesheet" href="./styles.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Live Stream</title>
+  </head>
+  <body>
+  <img id="frame" alt="stream" />
+
+  <!-- Single fixed container holding all HUD cards -->
+  <div id="hud-container">
+    <div id="status-hud" class="hud-card">
+      <div id="status">Connecting…</div>
+      <div id="stats"></div>
+    </div>
+
+    <div id="control-hud" class="hud-card">
+        <button id="start-btn" class="control-btn">Start Stream</button>
+        <button id="stop-btn" class="control-btn" disabled>Stop Stream</button>
+    </div>
+
+    <div id="delay-hud" class="hud-card metric-card">
+      <div class="metric-label">Delay</div>
+      <div class="metric-value"><span id="delayVal">0</span> ms</div>
+      <canvas id="spark-delay" width="120" height="40"></canvas>
+    </div>
+
+    <div id="jitter-hud" class="hud-card metric-card">
+      <div class="metric-label">Jitter</div>
+      <div class="metric-value"><span id="jitterVal">0</span> ms</div>
+      <canvas id="spark-jitter" width="120" height="40"></canvas>
+    </div>
+
+    <div id="loss-hud" class="hud-card metric-card">
+      <div class="metric-label">Loss</div>
+      <div class="metric-value"><span id="lossVal">0</span> %</div>
+      <canvas id="spark-loss" width="120" height="40"></canvas>
+    </div>
+  </div>
+
+  <script src="./client.js"></script>
+</body>
+</html>
